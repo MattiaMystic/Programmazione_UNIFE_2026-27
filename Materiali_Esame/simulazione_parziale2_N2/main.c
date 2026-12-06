@@ -9,7 +9,8 @@ int main(int argc, char *argv[])
     Record r;
     FILE *pf;
     Lista l;
-
+     
+    
     if (argc != 2)
     {
         printf("Uso: %s <nome_file>\n", argv[0]);
