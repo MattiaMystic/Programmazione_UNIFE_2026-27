@@ -14,7 +14,7 @@ void nuovaLista(Lista *pl)
     *pl = NULL;
 }
 
-void insTesta(Lista *pl, int d)
+void insTesta(Lista *pl, Dato d)
 {
     Nodo *aux;
 
@@ -28,7 +28,7 @@ void insTesta(Lista *pl, int d)
     *pl = aux;
 }
 
-void insCoda(Lista *pl, int d)
+void insCoda(Lista *pl, Dato d)
 {
     Nodo *aux;
 
