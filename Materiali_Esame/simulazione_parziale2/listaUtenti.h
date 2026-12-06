@@ -7,6 +7,26 @@ typedef struct
 
 } Record;
 
-float controllo_accessi(int cont);
+typedef struct
+{
+    char cf[17];
+    int accessi_effettuati;
+} Dato;
 
-int confronta_date(Record r1, Record r2);
+// prendo in modo UGUALE la def di lista:
+
+typedef struct nodo
+{
+    Dato dato;         // Informazioni dello studente
+    struct nodo *next; // Puntatore al nodo successivo
+} Nodo;
+
+typedef Nodo *Lista;
+
+void nuovaLista(Lista *pl);
+
+void insTesta(Lista *pl, Dato d);
+
+void aggiorna(Lista *pl, Record r);
+
+void stampa(Lista l);
