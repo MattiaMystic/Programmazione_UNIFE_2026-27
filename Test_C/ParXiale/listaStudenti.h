@@ -57,7 +57,7 @@ typedef struct {
 
     Ogni nodo contiene:
     1. dato: il riepilogo degli esami dello studente (Dato)
-    2. next: il puntatore al nodo dello studente successivo
+    2 next: il puntatore al nodo dello studente successivo
 
     ESEMPIO:
     Se abbiamo 3 studenti, avremo 3 nodi:

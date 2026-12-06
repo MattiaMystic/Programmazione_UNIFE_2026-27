@@ -19,7 +19,7 @@ void insTesta(Lista *pl, Dato d)
 {
     Nodo *aux;
     // Creo un puntatore che servirà a contenere
-    // l'indirizzo del nuovo nodo.
+    // l'indirizzo del nuovo nodo
 
     aux = (Nodo *)malloc(sizeof(Nodo));
     // Alloco dinamicamente la memoria necessaria

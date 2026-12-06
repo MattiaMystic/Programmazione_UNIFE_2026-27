@@ -8,6 +8,7 @@ int main(int argc, char *argv[]) {
   Record r;
   Lista l;
 
+  
   nuovaLista(&l); // l ora vale NULL perchè è nuova
 
   if (argc != 2) {
