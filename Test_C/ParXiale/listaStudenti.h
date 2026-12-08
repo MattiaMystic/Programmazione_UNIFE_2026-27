@@ -88,6 +88,7 @@ typedef struct {
 
            NULL (fine della lista)
 
+
     QUINDI:
     - Ogni nodo rappresenta un solo studente.
     - Uno studente può avere tanti Record (tanti esami).

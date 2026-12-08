@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
-
+typedef struct
+{
+    int numero_tel[14];
+    int eta;
+} Record;
 typedef struct
 {
     int contatore_esempio;
@@ -124,3 +128,30 @@ void liberaLista(Lista *pl)
     while (*pl != NULL)
         eliminaTesta(pl);
 }
+
+// AGGIORNA MA CAMBIA PER ESERCIZIO:
+/*
+void aggiorna(Lista *pl, Record r)
+{
+
+    while (*pl != NULL && strcmp((*pl)->dato.numero_tel, r.numero_tel) != 0)
+
+    {
+
+        pl = &(*pl)->next;
+    }
+
+    if (*pl == NULL)
+    {
+
+        Dato d;
+
+        strcpy(d.numero_tel, r.numero_tel);
+        d.numero_chiamate = 0;
+
+        insTesta(pl, d);
+    }
+
+    (*pl)->dato.numero_chiamate++;
+}
+*/
