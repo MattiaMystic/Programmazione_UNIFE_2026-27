@@ -32,6 +32,8 @@ int main(int argc, char *argv[]) {
     exit(3);
   }
 
+  ordina(&l);
+
   stampa(l); // stampo esiti di ogni studente TOTALI ovvero somma voti ed esami dati
 
   return 0;

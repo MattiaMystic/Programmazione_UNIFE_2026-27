@@ -12,15 +12,15 @@
 
     Avremo 3 Record diversi, uno per ogni esame.
 */
-typedef struct {
-    int matricola;        // Numero identificativo dello studente
+typedef struct
+{
+    int matricola;       // Numero identificativo dello studente
     char nome_esame[40]; // Nome dell'esame
-    int giorno;           // Giorno dell'esame
-    int mese;             // Mese dell'esame
-    int anno;             // Anno dell'esame
-    int voto;             // Voto ottenuto
+    int giorno;          // Giorno dell'esame
+    int mese;            // Mese dell'esame
+    int anno;            // Anno dell'esame
+    int voto;            // Voto ottenuto
 } Record;
-
 
 /*
     STRUTTURA DATO
@@ -43,12 +43,12 @@ typedef struct {
     Record rappresenta un singolo esame,
     Dato rappresenta il riepilogo di tutti gli esami.
 */
-typedef struct {
-    int matricola;       // Matricola dello studente
-    int somma_voti;      // Somma di tutti i voti
-    int numero_esami;    // Numero degli esami sostenuti
+typedef struct
+{
+    int matricola;    // Matricola dello studente
+    int somma_voti;   // Somma di tutti i voti
+    int numero_esami; // Numero degli esami sostenuti
 } Dato;
-
 
 /*
     STRUTTURA NODO
@@ -95,11 +95,11 @@ typedef struct {
     - Nella lista lo stesso studente compare una sola volta.
     - La lista può contenere N nodi, uno per ogni studente.
 */
-typedef struct nodo {
-    Dato dato;           // Informazioni dello studente
-    struct nodo *next;   // Puntatore al nodo successivo
+typedef struct nodo
+{
+    Dato dato;         // Informazioni dello studente
+    struct nodo *next; // Puntatore al nodo successivo
 } Nodo;
-
 
 /*
     DEFINIZIONE DI LISTA
@@ -114,24 +114,30 @@ typedef struct nodo {
 */
 typedef Nodo *Lista;
 
-
 /*
     PROTOTIPI DELLE FUNZIONI
 */
-
 
 // Inizializza la lista vuota.
 // Riceve Lista * perché deve poter modificare
 // il puntatore originale della lista.
 void nuovaLista(Lista *pl);
 
+void eliminaTesta(Lista *pl);
+
+void liberaLista(Lista *pl);
+
+static int precede(Dato a, Dato b);
+
+static void insOrdinato(Lista *pl, Dato d);
+
+void ordina(Lista *pl);
 
 // Aggiorna la lista utilizzando un nuovo Record.
 // Cerca lo studente tramite la matricola:
 // - Se esiste già, aggiorna somma_voti e numero_esami.
 // - Se non esiste, crea un nuovo nodo.
 void aggiorna(Lista *pl, Record r);
-
 
 // Stampa tutti gli studenti presenti nella lista.
 // Riceve Lista perché deve solo scorrere e stampare

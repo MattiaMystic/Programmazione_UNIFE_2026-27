@@ -25,6 +25,56 @@ void insTesta(Lista *pl, Dato d)
     *pl = aux;
 }
 
+void eliminaTesta(Lista *pl)
+{
+    if (*pl != NULL)
+    {
+        Nodo *aux = *pl;
+        *pl = (*pl)->next;
+        free(aux);
+    }
+}
+
+void liberaLista(Lista *pl)
+{
+    while (*pl != NULL)
+        eliminaTesta(pl);
+}
+
+// 5a. Criterio di ordinamento: ritorna 1 se a deve stare PRIMA di b
+// >>> MODIFICA: il corpo cambia a ogni esercizio
+static int precede(Dato a, Dato b)
+{
+    //return a.accessi_effettuati;
+    // esempi:
+    // decrescente:      return a.x > b.x;
+    // stringa:          return strcmp(a.nome, b.nome) < 0;
+    // due criteri:      if (a.x != b.x) return a.x > b.x;
+    //                   return strcmp(a.nome, b.nome) < 0;
+}
+
+// 5b. Inserisce mantenendo l'ordine definito da precede
+static void insOrdinato(Lista *pl, Dato d)
+{
+    while (*pl != NULL && !precede(d, (*pl)->dato))
+        pl = &(*pl)->next;
+
+    insTesta(pl, d);
+}
+
+// 5c. Riordina tutta la lista secondo precede
+void ordina(Lista *pl)
+{
+    Lista ord;
+    nuovaLista(&ord);
+
+    for (Lista p = *pl; p != NULL; p = p->next)
+        insOrdinato(&ord, p->dato);
+
+    liberaLista(pl);
+    *pl = ord;
+}
+
 void aggiorna(Lista *pl, Record r)
 {
     // SBAGLIATO: while (*pl != NULL && (*pl)->dato.cf != r.cf)

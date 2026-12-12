@@ -4,7 +4,6 @@
 
 #include "listaStudenti.h" // Include strutture e prototipi
 
-
 // INIZIALIZZA UNA LISTA VUOTA
 void nuovaLista(Lista *pl)
 {
@@ -12,7 +11,6 @@ void nuovaLista(Lista *pl)
     // La lista inizialmente non contiene nodi.
     // NULL significa che non punta a nessun elemento.
 }
-
 
 // INSERISCE UN NUOVO NODO IN TESTA ALLA LISTA
 void insTesta(Lista *pl, Dato d)
@@ -49,6 +47,63 @@ void insTesta(Lista *pl, Dato d)
     // Adesso il primo nodo è quello appena creato.
 }
 
+// 10.
+void eliminaTesta(Lista *pl)
+{
+    if (*pl != NULL)
+    {
+        Nodo *aux = *pl;
+        *pl = (*pl)->next;
+        free(aux);
+    }
+}
+
+void liberaLista(Lista *pl)
+{
+    while (*pl != NULL)
+        eliminaTesta(pl);
+}
+
+// 5a. Criterio di ordinamento: ritorna 1 se a deve stare PRIMA di b
+// >>> MODIFICA: il corpo cambia a ogni esercizio
+static int precede(Dato a, Dato b)
+{
+    if (a.numero_esami != b.numero_esami)
+    {
+        return a.numero_esami > b.numero_esami;
+    }
+    else
+    {
+        return (float)a.somma_voti / a.numero_esami > (float)b.somma_voti / b.numero_esami;
+    }
+    // esempi:
+    // decrescente:      return a.x > b.x;
+    // stringa:          return strcmp(a.nome, b.nome) < 0;
+    // due criteri:      if (a.x != b.x) return a.x > b.x;
+    //                   return strcmp(a.nome, b.nome) < 0;
+}
+
+// 5b. Inserisce mantenendo l'ordine definito da precede
+static void insOrdinato(Lista *pl, Dato d)
+{
+    while (*pl != NULL && !precede(d, (*pl)->dato))
+        pl = &(*pl)->next;
+
+    insTesta(pl, d);
+}
+
+// 5c. Riordina tutta la lista secondo precede
+void ordina(Lista *pl)
+{
+    Lista ord;
+    nuovaLista(&ord);
+
+    for (Lista p = *pl; p != NULL; p = p->next)
+        insOrdinato(&ord, p->dato);
+
+    liberaLista(pl);
+    *pl = ord;
+}
 
 // CERCA UNO STUDENTE E AGGIORNA I SUOI DATI
 void aggiorna(Lista *pl, Record r)
@@ -101,7 +156,6 @@ void aggiorna(Lista *pl, Record r)
     // perché è stato registrato un nuovo esame.
 }
 
-
 // STAMPA TUTTI GLI STUDENTI E LE LORO MEDIE
 void stampa(Lista l)
 {
@@ -109,8 +163,8 @@ void stampa(Lista l)
     {
         // Continuo finché esiste un nodo da visitare.
 
-        printf("%d %.2f\n",
-               l->dato.matricola,
+        printf("%d | esami superati: %d | Media: %.2f\n",
+               l->dato.matricola, l->dato.numero_esami,
                (float)l->dato.somma_voti / l->dato.numero_esami);
 
         // Stampo la matricola dello studente.
